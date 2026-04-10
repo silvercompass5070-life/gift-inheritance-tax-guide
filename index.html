@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 증여·상속세 완전 정복 | 노후나침반</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f1e3d;--navy2:#1a2f5a;
+  --gold:#c9a432;--gold2:#f0d878;--gold-pale:#fdf8e8;
+  --red:#c0392b;--red-light:#fdecea;
+  --green:#1a6b4a;--green-light:#e8f5ee;
+  --border:#ddd5b8;--text:#1a1a2e;--mid:#4a4a6a;--light:#8a8aaa;
+  --bg:#f5f2eb;--cream:#fdfaf3;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);}
+
+/* HERO */
+.hero{background:var(--navy);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(-45deg,transparent,transparent 30px,rgba(201,164,50,.03) 30px,rgba(201,164,50,.03) 31px);}
+.hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:40px;
+  background:var(--bg);clip-path:ellipse(55% 100% at 50% 100%);}
+.hero-in{max-width:900px;margin:0 auto;padding:44px 20px 52px;position:relative;}
+.ch-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:2.5px;
+  color:var(--gold);border:1px solid rgba(201,164,50,.4);padding:4px 12px;margin-bottom:14px;}
+.hero h1{font-family:'Noto Serif KR',serif;font-size:clamp(20px,4.5vw,32px);font-weight:700;
+  color:#fff;line-height:1.35;margin-bottom:10px;}
+.hero h1 em{color:var(--gold2);font-style:normal;}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:24px;}
+.badges{display:flex;flex-wrap:wrap;gap:7px;}
+.badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  border-radius:20px;padding:5px 13px;font-size:11.5px;color:rgba(255,255,255,.72);}
+.badge.warn{background:rgba(192,57,43,.3);border-color:rgba(192,57,43,.5);color:#f5a090;}
+.badge.gold{background:rgba(201,164,50,.2);border-color:rgba(201,164,50,.4);color:var(--gold2);}
+
+/* NAV */
+.nav-wrap{background:#fff;border-bottom:2px solid var(--border);
+  position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(15,30,61,.08);}
+.nav-in{max-width:900px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;}
+.nav-in::-webkit-scrollbar{display:none;}
+.tab{flex-shrink:0;padding:13px 15px;font-size:12.5px;font-weight:500;color:var(--light);
+  background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;
+  font-family:'Noto Sans KR',sans-serif;transition:color .2s,border-color .2s;white-space:nowrap;}
+.tab:hover{color:var(--navy);}
+.tab.on{color:var(--navy);border-bottom-color:var(--gold);font-weight:700;}
+
+/* MAIN */
+.main{max-width:900px;margin:0 auto;padding:26px 16px 60px;}
+.sec{display:none;}
+.sec.on{display:block;animation:fu .35s ease;}
+@keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARD */
+.card{background:#fff;border:1px solid var(--border);border-radius:6px;
+  padding:24px 20px;margin-bottom:16px;box-shadow:0 2px 10px rgba(15,30,61,.05);}
+.ctitle{font-family:'Noto Serif KR',serif;font-size:15.5px;font-weight:700;color:var(--navy);
+  margin-bottom:16px;padding-bottom:11px;border-bottom:2px solid var(--gold);
+  display:flex;align-items:center;gap:8px;}
+.ic{width:27px;height:27px;background:var(--navy);color:var(--gold2);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+
+/* INFO BOXES */
+.alert{background:var(--red-light);border-left:4px solid var(--red);
+  border-radius:0 4px 4px 0;padding:12px 15px;font-size:13px;color:var(--mid);line-height:1.65;margin:12px 0;}
+.alert strong{color:var(--red);}
+.ok{background:var(--green-light);border-left:4px solid var(--green);
+  border-radius:0 4px 4px 0;padding:12px 15px;font-size:13px;color:var(--mid);line-height:1.65;margin:12px 0;}
+.ok strong{color:var(--green);}
+.gold-box{background:var(--gold-pale);border-left:4px solid var(--gold);
+  border-radius:0 4px 4px 0;padding:12px 15px;font-size:13px;color:var(--mid);line-height:1.65;margin:12px 0;}
+.gold-box strong{color:#8a6010;}
+
+/* TWO COL */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+@media(max-width:520px){.two{grid-template-columns:1fr;}}
+.col{border-radius:5px;padding:15px;border:1.5px solid var(--border);}
+.col.bad{border-color:var(--red);background:var(--red-light);}
+.col.good{border-color:var(--green);background:var(--green-light);}
+.col.gold-c{border-color:var(--gold);background:var(--gold-pale);}
+.col h3{font-size:13px;font-weight:700;margin-bottom:8px;}
+.col.bad h3{color:var(--red);}
+.col.good h3{color:var(--green);}
+.col.gold-c h3{color:#8a6010;}
+.col p,.col li{font-size:12.5px;color:var(--mid);line-height:1.65;}
+.col ul{list-style:none;padding:0;}
+.col ul li::before{content:'• ';}
+
+/* NUMBER CARDS */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0;}
+.num{background:var(--navy);color:#fff;border-radius:5px;padding:15px;text-align:center;}
+.num .nl{font-size:11px;color:rgba(255,255,255,.5);margin-bottom:4px;}
+.num .nv{font-family:'Noto Serif KR',serif;font-size:24px;font-weight:700;color:var(--gold2);line-height:1.1;}
+.num .ns{font-size:11px;color:rgba(255,255,255,.4);margin-top:4px;}
+.num.g{background:var(--gold);}.num.g .nv{color:var(--navy);}
+.num.g .nl,.num.g .ns{color:rgba(15,30,61,.6);}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:10px;}
+.step{display:flex;gap:13px;align-items:flex-start;background:var(--bg);border-radius:5px;padding:14px 15px;}
+.sn{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:13px;flex-shrink:0;margin-top:1px;}
+.s1 .sn{background:var(--gold);color:var(--navy);}
+.s2 .sn{background:var(--green);color:#fff;}
+.s3 .sn{background:var(--red);color:#fff;}
+.s4 .sn{background:var(--navy);color:var(--gold2);}
+.sb h3{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.sb p{font-size:12.5px;color:var(--mid);line-height:1.6;}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+.tbl th{background:var(--navy);color:var(--gold2);padding:9px 12px;text-align:left;font-size:11px;letter-spacing:.4px;}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--border);}
+.tbl tr:nth-child(even) td{background:var(--bg);}
+.go{color:var(--green);font-weight:700;}.bad-t{color:var(--red);font-weight:700;}
+
+/* GOLDEN BOX (big) */
+.gold-banner{background:var(--navy);border:2px solid var(--gold);border-radius:6px;
+  padding:22px;text-align:center;margin:16px 0;}
+.gold-banner .gb-label{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:700;margin-bottom:8px;}
+.gold-banner .gb-main{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:6px;}
+.gold-banner .gb-main em{color:var(--gold2);font-style:normal;}
+.gold-banner .gb-sub{font-size:12px;color:rgba(255,255,255,.5);}
+
+/* CALCULATOR */
+.calc-g{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+@media(max-width:500px){.calc-g{grid-template-columns:1fr;}}
+.cg{display:flex;flex-direction:column;gap:5px;}
+.cg.full{grid-column:1/-1;}
+label{font-size:12px;font-weight:700;color:var(--mid);}
+label span{font-weight:400;color:var(--light);}
+input[type=number],select{width:100%;padding:11px 13px;border:1.5px solid var(--border);
+  border-radius:4px;font-size:14px;font-family:'Noto Sans KR',sans-serif;
+  background:var(--bg);color:var(--text);appearance:none;transition:border-color .2s;}
+input[type=number]:focus,select:focus{outline:none;border-color:var(--gold);background:#fff;}
+.hint{font-size:11px;color:var(--light);margin-top:2px;}
+.calc-btn{display:block;width:100%;padding:14px;margin-top:6px;
+  background:var(--navy);color:#fff;border:none;border-radius:4px;
+  font-size:15px;font-weight:700;font-family:'Noto Sans KR',sans-serif;cursor:pointer;
+  transition:background .2s;}
+.calc-btn:hover{background:var(--navy2);}
+.calc-btn span{color:var(--gold2);}
+.res{display:none;margin-top:18px;animation:fu .4s ease;}
+.res.show{display:block;}
+.res-banner{border-radius:5px;padding:18px;margin-bottom:14px;text-align:center;}
+.res-banner.zero{background:var(--green-light);border:2px solid var(--green);}
+.res-banner.tax{background:var(--red-light);border:2px solid var(--red);}
+.res-banner .r-label{font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:6px;}
+.res-banner.zero .r-label{color:var(--green);}
+.res-banner.tax .r-label{color:var(--red);}
+.res-banner .r-main{font-family:'Noto Serif KR',serif;font-size:26px;font-weight:700;}
+.res-banner.zero .r-main{color:var(--green);}
+.res-banner.tax .r-main{color:var(--red);}
+.res-banner .r-sub{font-size:12px;color:var(--mid);margin-top:5px;}
+
+/* STRATEGY GRID */
+.strat-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px;}
+.strat{background:var(--bg);border-left:3px solid var(--gold);border-radius:0 5px 5px 0;padding:14px;}
+.strat .snum{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:1px;margin-bottom:4px;}
+.strat h3{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.strat p{font-size:12px;color:var(--mid);line-height:1.55;}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column;gap:0;margin:14px 0;position:relative;}
+.timeline::before{content:'';position:absolute;left:19px;top:0;bottom:0;
+  width:2px;background:var(--gold);opacity:.3;}
+.tl-item{display:flex;gap:16px;padding:0 0 20px 0;position:relative;}
+.tl-dot{width:38px;height:38px;border-radius:50%;background:var(--navy);
+  border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  color:var(--gold2);font-size:12px;font-weight:700;flex-shrink:0;z-index:1;}
+.tl-body{padding-top:6px;}
+.tl-body h3{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.tl-body p{font-size:12.5px;color:var(--mid);line-height:1.6;}
+
+/* FOOTER */
+.footer{background:var(--navy);text-align:center;padding:22px;
+  font-size:12px;color:rgba(255,255,255,.4);}
+.footer strong{color:var(--gold);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-in">
+    <div class="ch-tag">🧭 노후나침반</div>
+    <h1>우리 자녀에게<br><em>세금 폭탄 대신 자산을 물려주는 법</em></h1>
+    <p class="hero-sub">2026년 변화된 증여세 환경 완벽 분석 | 합법적 절세 전략 총정리</p>
+    <div class="badges">
+      <div class="badge warn">🚨 PCI 감시망 가동 중</div>
+      <div class="badge gold">💰 1.5억 세금 0원</div>
+      <div class="badge">혼인·출산 특별공제</div>
+      <div class="badge">4.6% 차용 법칙</div>
+      <div class="badge">3단계 증여 루틴</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-in">
+    <button class="tab on" onclick="show('t1',this)">감시망 실체</button>
+    <button class="tab" onclick="show('t2',this)">공제 한도</button>
+    <button class="tab" onclick="show('t3',this)">혼인·출산</button>
+    <button class="tab" onclick="show('t4',this)">생활비 경계선</button>
+    <button class="tab" onclick="show('t5',this)">차용증 법칙</button>
+    <button class="tab" onclick="show('t6',this)">절대 금지</button>
+    <button class="tab" onclick="show('t7',this)">세금 계산기</button>
+    <button class="tab" onclick="show('t8',this)">3단계 루틴</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- T1: 감시망 -->
+<div id="t1" class="sec on">
+  <div class="card">
+    <div class="ctitle"><div class="ic">👁</div>국세청 AI 감시망 'PCI 시스템'의 실체</div>
+    <div class="nums">
+      <div class="num">
+        <div class="nl">P (Property)</div>
+        <div class="nv">재산 증가</div>
+        <div class="ns">자산 취득 내역</div>
+      </div>
+      <div class="num">
+        <div class="nl">C (Consumption)</div>
+        <div class="nv">소비 지출</div>
+        <div class="ns">카드·소비 패턴</div>
+      </div>
+      <div class="num g">
+        <div class="nl">I (Income)</div>
+        <div class="nv">신고 소득</div>
+        <div class="ns">세금 신고 기준</div>
+      </div>
+    </div>
+    <div class="alert"><strong>🚨 핵심:</strong> 자녀의 소비 패턴과 신고 소득이 불일치하면 즉각 포착! 경고 시 부모님의 <strong>10년치 계좌를 단 1시간 만에 분석</strong>합니다.</div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle"><div class="ic">🔍</div>상속세 조사, 과거 10년을 들춰냅니다</div>
+    <div class="steps">
+      <div class="step s1">
+        <div class="sn">①</div>
+        <div class="sb">
+          <h3>10년 치 전수 조사</h3>
+          <p>부모님 유고 시 과거 10년 모든 계좌 열람. 숨길 수 있는 것은 아무것도 없습니다.</p>
+        </div>
+      </div>
+      <div class="step s2">
+        <div class="sn">②</div>
+        <div class="sb">
+          <h3>양방향 검증</h3>
+          <p>부모님 계좌는 물론 상속인(자녀)의 계좌까지 동시에 조사합니다.</p>
+        </div>
+      </div>
+      <div class="step s3">
+        <div class="sn">③</div>
+        <div class="sb">
+          <h3>가산세 폭탄</h3>
+          <p>사전 증여 재산 누락 시 상속세에 엄청난 가산세가 부과됩니다.</p>
+        </div>
+      </div>
+      <div class="step s4">
+        <div class="sn">④</div>
+        <div class="sb">
+          <h3>미래의 빚</h3>
+          <p>지금의 안일한 결정이 자녀가 감당할 거대한 세금 빚이 됩니다.</p>
+        </div>
+      </div>
+    </div>
+    <div class="gold-box"><strong>💡 결론:</strong> 숨기는 것이 능사가 아닙니다. 합법적으로 신고하고 기록을 남기는 것이 자녀를 진정으로 지키는 방법입니다.</div>
+  </div>
+</div>
+
+<!-- T2: 공제 한도 -->
+<div id="t2" class="sec">
+  <div class="card">
+    <div class="ctitle"><div class="ic">📋</div>증여세 공제 한도 — 수증자 기준이 핵심</div>
+    <div class="gold-banner">
+      <div class="gb-label">✅ 핵심 원칙</div>
+      <div class="gb-main">공제 한도는 <em>'받는 사람(수증자)'</em> 기준!</div>
+      <div class="gb-sub">주는 사람이 아무리 많아도, 받는 사람 기준으로 합산합니다</div>
+    </div>
+    <table class="tbl">
+      <tr><th>증여자</th><th>수증자</th><th>10년 공제 한도</th><th>비고</th></tr>
+      <tr><td>직계존속 (부모)</td><td>성년 자녀</td><td class="go">5,000만원</td><td>부모 합산 기준</td></tr>
+      <tr><td>직계존속 (부모)</td><td>미성년 자녀</td><td class="go">2,000만원</td><td>부모 합산 기준</td></tr>
+      <tr><td>배우자</td><td>배우자</td><td class="go">6억원</td><td>10년 주기</td></tr>
+      <tr><td>기타 친족</td><td>-</td><td>1,000만원</td><td>-</td></tr>
+    </table>
+    <div class="alert"><strong>⚠️ 가장 흔한 실수:</strong> "아버지 1억 + 어머니 1억 = 2억 공제"는 <strong>틀렸습니다!</strong> 아버지·어머니는 하나의 '직계존속 그룹' → 합산 5천만원만 공제</div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle"><div class="ic">📝</div>세금 0원이어도 신고는 필수!</div>
+    <div class="two">
+      <div class="col bad">
+        <h3>❌ 미신고 시 위험</h3>
+        <ul>
+          <li>아무런 공식 기록 없음</li>
+          <li>추후 자녀 부동산 취득 시 자금출처 입증 불가</li>
+          <li>전액이 새로운 증여로 추정 → 세금 부과</li>
+        </ul>
+      </div>
+      <div class="col good">
+        <h3>✅ 정상 신고 시 혜택</h3>
+        <ul>
+          <li>국세청에 '10년의 시계' 공식 기록</li>
+          <li>신고서 PDF·접수번호 = 무적의 방패</li>
+          <li>자녀 부동산 취득 시 자금출처 완벽 증명</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ok"><strong>✅ 행동 지침:</strong> 금액이 얼마든, 세금이 0원이든, 증여 후 3개월 이내에 홈택스에서 반드시 신고하세요.</div>
+  </div>
+</div>
+
+<!-- T3: 혼인·출산 -->
+<div id="t3" class="sec">
+  <div class="card">
+    <div class="ctitle"><div class="ic">💒</div>2026년 혼인·출산 공제 — 골든타임!</div>
+    <div class="gold-banner">
+      <div class="gb-label">🎯 2026년 한시적 기회</div>
+      <div class="gb-main">자녀 1인당 최대 <em>1억 5천만원</em> 세금 0원!</div>
+      <div class="gb-sub">기본공제 5천만원 + 혼인·출산 특별공제 1억원 (수증자 평생 1회)</div>
+    </div>
+    <div class="nums">
+      <div class="num">
+        <div class="nl">기본공제</div>
+        <div class="nv">5,000만원</div>
+        <div class="ns">직계존속 10년 한도</div>
+      </div>
+      <div class="num g">
+        <div class="nl">특별공제 추가</div>
+        <div class="nv">+1억원</div>
+        <div class="ns">혼인·출산 (평생 1회)</div>
+      </div>
+      <div class="num">
+        <div class="nl">신혼부부 양가 합산</div>
+        <div class="nv">최대 3억원</div>
+        <div class="ns">양가 각 1.5억 합산</div>
+      </div>
+    </div>
+    <div class="alert"><strong>⏰ 골든타임:</strong> 혼인 — 혼인신고일 전후 2년 이내 (총 4년 창구) / 출산 — 자녀 출생일(입양 포함)로부터 2년 이내<br>단 하루라도 기한 초과 시 <strong>전액 과세!</strong></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle"><div class="ic">⚠️</div>골든타임 활용 시 반드시 주의할 점</div>
+    <div class="steps">
+      <div class="step s1">
+        <div class="sn">①</div>
+        <div class="sb">
+          <h3>증여일(이체일)과 신고일의 선후 관계 확인</h3>
+          <p>먼저 증여(이체)를 하고, 그 다음 신고해야 합니다. 순서를 바꾸면 효력이 없을 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="step s2">
+        <div class="sn">②</div>
+        <div class="sb">
+          <h3>10년 합산 룰과 특별공제 평생 1회 룰 혼동 금지</h3>
+          <p>기본공제 5천만원은 10년 합산, 혼인·출산 특별공제 1억원은 수증자 평생 1회입니다.</p>
+        </div>
+      </div>
+      <div class="step s3">
+        <div class="sn">③</div>
+        <div class="sb">
+          <h3>반드시 홈택스 신고 완료</h3>
+          <p>이체 후 3개월 이내 홈택스 증여세 신고 필수. 신고서 PDF·접수번호를 10년 이상 보관하세요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- T4: 생활비 경계선 -->
+<div id="t4" class="sec">
+  <div class="card">
+    <div class="ctitle"><div class="ic">💸</div>생활비 송금, 언제 증여가 되는가</div>
+    <div class="two">
+      <div class="col bad">
+        <h3>❌ 증여로 간주되는 경우</h3>
+        <ul>
+          <li>자녀에게 경제적 능력(소득)이 있는 경우</li>
+          <li>한 번에 거액 송금 → 증여의 명백한 증거</li>
+          <li>주식 투자·전세금·부동산 계약금에 사용</li>
+          <li>정기적으로 일정 금액을 자동이체</li>
+        </ul>
+      </div>
+      <div class="col good">
+        <h3>✅ 생활비로 인정받는 경우</h3>
+        <ul>
+          <li>자녀에게 경제적 능력이 없는 경우</li>
+          <li>'필요할 때마다' 소액 송금</li>
+          <li>실제 생활·의료·교육비로 사용</li>
+          <li>이체 메모에 용도 명시 + 영수증 보관</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gold-box"><strong>💡 판단 2가지 기준:</strong> ① 자녀에게 소득이 있는가? ② 송금된 돈이 어디에 쓰였는가? — 주식·전세·부동산에 쓰이면 100% 증여입니다.</div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle"><div class="ic">📂</div>생활비 비과세 인정받는 증빙 3종 세트</div>
+    <div class="steps">
+      <div class="step s1">
+        <div class="sn">1</div>
+        <div class="sb">
+          <h3>명확한 꼬리표 (이체 메모)</h3>
+          <p>이체 시 메모창에 반드시 용도 명시 → "생활비", "의료비", "교육비" 등으로 기재</p>
+        </div>
+      </div>
+      <div class="step s2">
+        <div class="sn">2</div>
+        <div class="sb">
+          <h3>실제 사용 기록 (가장 중요!)</h3>
+          <p>메모보다 중요한 것은 병원비, 월세, 식비 등 <strong>실제 지출 영수증</strong>입니다. 꼭 보관하세요.</p>
+        </div>
+      </div>
+      <div class="step s3">
+        <div class="sn">3</div>
+        <div class="sb">
+          <h3>10년의 보관</h3>
+          <p>모든 증빙 자료(이체내역·영수증·메모)는 클라우드와 금고에 최소 10년간 안전하게 보관합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle"><div class="ic">🏫</div>조부모의 손주 교육비 대납 — 안전한 정석</div>
+    <div class="two">
+      <div class="col bad">
+        <h3>❌ 위험한 방식 (조부모→손주 직접)</h3>
+        <ul>
+          <li>부모가 경제력이 있는 경우 '증여'로 간주</li>
+          <li>'세대 생략 증여' 적용 시 세금 할증 위험</li>
+        </ul>
+      </div>
+      <div class="col good">
+        <h3>✅ 안전한 정석 (조부모→부모→손주)</h3>
+        <ul>
+          <li>조부모가 부모에게 공제 한도(5천만원) 내 먼저 증여</li>
+          <li>부모가 직접 자녀 교육비 지출</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gold-box"><strong>예외:</strong> 부모가 부양 능력이 없을 때만 조부모 직접 결제가 비과세로 인정됩니다.</div>
+  </div>
+</div>
+
+<!-- T5: 차용증 -->
+<div id="t5" class="sec">
+  <div class="card">
+    <div class="ctitle"><div class="ic">📄</div>자녀에게 돈 빌려줄 때: 4.6%의 법칙</div>
+    <div class="gold-banner">
+      <div class="gb-label">⚖️ 법정이자율</div>
+      <div class="gb-main">연 <em>4.6%</em> 준수 필수!</div>
+      <div class="gb-sub">가족 간 차용은 원칙적으로 증여로 의심받습니다</div>
+    </div>
+    <div class="nums">
+      <div class="num">
+        <div class="nl">법정이자율</div>
+        <div class="nv">4.6%</div>
+        <div class="ns">연간 기준</div>
+      </div>
+      <div class="num g">
+        <div class="nl">무이자 가능 원금</div>
+        <div class="nv">2.17억원</div>
+        <div class="ns">이자 차익 1천만원 미만</div>
+      </div>
+    </div>
+    <div class="gold-box"><strong>💡 무이자 가능 구간:</strong> 세법상 연간 이자 차익 1,000만원 미만이면 비과세 → 원금 약 2억 1,700만원까지 이자 면제 가능. 단, '빌려준 사실(원금 상환 의지)' 자체는 별도 입증 필요.</div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle"><div class="ic">⚖️</div>가짜 차용증 vs 진짜 차용증</div>
+    <div class="two">
+      <div class="col bad">
+        <h3>❌ 가짜 차용증 (5초 만에 탄로)</h3>
+        <ul>
+          <li>형식적인 서류만 작성</li>
+          <li>이자 지급 내역 없음</li>
+          <li>원금 상환 능력 불투명</li>
+          <li>작성 날짜 확인 불가</li>
+        </ul>
+      </div>
+      <div class="col good">
+        <h3>✅ 진짜 차용증 (핵심: 이자 지급 내역)</h3>
+        <ul>
+          <li>매달 정해진 날짜에 이자 송금 (계좌 흔적)</li>
+          <li>자녀의 실제 상환 능력 및 의지 증명</li>
+          <li>공증·내용증명으로 작성 시점 확정</li>
+        </ul>
+      </div>
+    </div>
+    <div class="alert"><strong>⚠️ 핵심:</strong> 이자를 실제로 계좌로 송금하는 기록이 없으면 국세청 조사관이 즉각 위장 차용으로 판단합니다. 반드시 매월 계좌 이체로 이자를 지급하세요.</div>
+  </div>
+</div>
+
+<!-- T6: 절대 금지 -->
+<div id="t6" class="sec">
+  <div class="card">
+    <div class="ctitle"><div class="ic">🚫</div>절대 하면 안 되는 3가지</div>
+    <div class="steps">
+      <div class="step s3">
+        <div class="sn">✕</div>
+        <div class="sb">
+          <h3>현금 인출 후 전달</h3>
+          <p>거액 현금 인출 후 자녀에게 전달 → 자금 출처 소명 절대 불가. 상속 조사 때 반드시 드러납니다.</p>
+        </div>
+      </div>
+      <div class="step s3">
+        <div class="sn">✕</div>
+        <div class="sb">
+          <h3>ATM 쪼개기 입금</h3>
+          <p>금융정보분석원(FIU) 집중 감시 대상. 불분명한 현금 흐름은 결국 상속 조사 때 100% 드러납니다.</p>
+        </div>
+      </div>
+      <div class="step s3">
+        <div class="sn">✕</div>
+        <div class="sb">
+          <h3>이자 지급 없는 가짜 차용증</h3>
+          <p>이자 지급 내역이 없으면 5초 만에 탄로. 진짜 차용은 반드시 계좌 이체로 매월 이자를 지급해야 합니다.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ok"><strong>✅ 황금 원칙:</strong> 가장 정직하고 안전한 방법은 '직접 계좌 이체'입니다. 기록이 남는 방법만 사용하세요.</div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle"><div class="ic">💑</div>부부간 자금 이동의 맹점</div>
+    <table class="tbl">
+      <tr><th>항목</th><th>내용</th></tr>
+      <tr><td>면제 한도</td><td class="go">부부간 10년간 6억원까지 증여세 면제</td></tr>
+      <tr><td>생활비의 함정</td><td class="bad-t">생활비 명목 받은 돈을 모아 주식·부동산 취득 시 '증여'로 간주</td></tr>
+      <tr><td>자금 출처 소명</td><td class="bad-t">비정기적인 거액 목돈 이동은 항상 소명 대상</td></tr>
+      <tr><td>국세청의 저력</td><td class="bad-t">세무 이슈 발생 시 해지된 계좌까지 복원하여 조사</td></tr>
+    </table>
+    <div class="gold-box"><strong>💡 팁:</strong> 부부간 6억원 공제를 활용해 배우자 명의 자산을 늘리면 금융소득 분산 효과도 함께 얻을 수 있습니다.</div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle"><div class="ic">❓</div>"1,000만원 이상 이체하면 바로 조사?" — 오해와 진실</div>
+    <div class="two">
+      <div class="col bad">
+        <h3>❌ 오해</h3>
+        <p>하루 1,000만원 이상 이체 시 바로 세무조사가 나온다.</p>
+      </div>
+      <div class="col good">
+        <h3>✅ 진실</h3>
+        <p>FIU 보고 기준은 '현금(Cash)' 거래. 단순 계좌 이체는 즉시 조사 안 함.<br>하지만 전산망에 <strong>차곡차곡 기록</strong>되어 부동산 취득·상속 등 유의미한 자산 변동 시 한꺼번에 활용!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- T7: 계산기 -->
+<div id="t7" class="sec">
+  <div class="card">
+    <div class="ctitle"><div class="ic">🔢</div>증여세 간편 계산기</div>
+    <div class="calc-g">
+      <div class="cg">
+        <label>증여 금액 <span>(만원)</span></label>
+        <input type="number" id="c_amt" placeholder="예: 8000">
+        <div class="hint">만원 단위 (예: 8천만원 → 8000)</div>
+      </div>
+      <div class="cg">
+        <label>수증자(받는 사람)</label>
+        <select id="c_recv">
+          <option value="5000">성년 자녀 (기본공제 5천만원)</option>
+          <option value="2000">미성년 자녀 (기본공제 2천만원)</option>
+          <option value="60000">배우자 (공제 6억원)</option>
+          <option value="1000">기타 친족 (공제 1천만원)</option>
+        </select>
+      </div>
+      <div class="cg">
+        <label>혼인·출산 특별공제 적용</label>
+        <select id="c_special">
+          <option value="0">미적용</option>
+          <option value="10000">적용 (+1억원 추가 공제)</option>
+        </select>
+      </div>
+      <div class="cg">
+        <label>10년 내 기증여 합계 <span>(만원)</span></label>
+        <input type="number" id="c_prev" placeholder="없으면 0">
+        <div class="hint">기존 증여한 금액 합계</div>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcTax()">💰 <span>증여세 계산하기</span></button>
+
+    <div class="res" id="calcRes">
+      <div class="res-banner" id="resBanner">
+        <div class="r-label" id="resLabel"></div>
+        <div class="r-main" id="resMain"></div>
+        <div class="r-sub" id="resSub"></div>
+      </div>
+      <table class="tbl" id="resTbl"></table>
+      <div style="font-size:11px;color:var(--light);margin-top:12px;line-height:1.6;">
+        ⚠️ 본 계산기는 교육 목적 참고용입니다. 실제 세금은 신고공제(3%), 가산세, 납부불성실가산세 등이 반영되어 다를 수 있습니다.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- T8: 3단계 루틴 -->
+<div id="t8" class="sec">
+  <div class="card">
+    <div class="ctitle"><div class="ic">🏆</div>리스크 0에 도전하는 3단계 증여 루틴</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot">1</div>
+        <div class="tl-body">
+          <h3>준비 단계 — 이체 전 메모와 기록</h3>
+          <p>이체 시 계좌 메모창에 용도 명시 (예: "혼인자금", "생활비", "교육비")<br>이체 내역 캡처하여 보관</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">2</div>
+        <div class="tl-body">
+          <h3>신고 단계 — 세금 0원이어도 홈택스 신고</h3>
+          <p>증여 후 3개월 이내 홈택스 증여세 신고 필수<br>국세청에 공식 '시점' 확정 기록 남기기<br>신고서 PDF·접수번호 저장</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">3</div>
+        <div class="tl-body">
+          <h3>보관 단계 — 10년 이상 철저한 보존</h3>
+          <p>신고서·접수증·증빙자료(영수증) 클라우드 + 금고 이중 보관<br>자녀와 함께 최소 10년 이상 공유·보존</p>
+        </div>
+      </div>
+    </div>
+    <div class="gold-box"><strong>💡 핵심:</strong> 이 10분의 습관이 자녀의 수천만 원을 지킵니다. 지금 당장 시작하세요.</div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle"><div class="ic">⭐</div>증여·상속세 절세 전략 총정리</div>
+    <div class="strat-g">
+      <div class="strat">
+        <div class="snum">RULE 01</div>
+        <h3>세금 0원도 반드시 신고</h3>
+        <p>자녀 부동산 취득 시 자금출처의 유일한 증거입니다</p>
+      </div>
+      <div class="strat">
+        <div class="snum">RULE 02</div>
+        <h3>수증자 기준으로 계산</h3>
+        <p>공제 한도는 받는 사람 기준. "부모 각각 1억" 실수 금지!</p>
+      </div>
+      <div class="strat">
+        <div class="snum">RULE 03</div>
+        <h3>혼인·출산 골든타임 활용</h3>
+        <p>1.5억 세금 0원, 수증자 평생 1회 기회를 놓치지 마세요</p>
+      </div>
+      <div class="strat">
+        <div class="snum">RULE 04</div>
+        <h3>차용 시 4.6% 이자 실제 송금</h3>
+        <p>이자 지급 계좌 기록이 진짜 차용증의 핵심입니다</p>
+      </div>
+      <div class="strat">
+        <div class="snum">RULE 05</div>
+        <h3>현금 거래 절대 금지</h3>
+        <p>계좌 이체만이 자금 출처를 증명하는 유일한 방법</p>
+      </div>
+      <div class="strat">
+        <div class="snum">RULE 06</div>
+        <h3>모든 기록 10년 보관</h3>
+        <p>신고서·영수증·이체내역 클라우드+금고 이중 보관</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  <strong>🧭 노후나침반</strong> · 5070 은퇴 준비 전문 채널<br>
+  본 콘텐츠는 교육 목적 참고 자료입니다. 정확한 세금·법률 판단은 세무사와 상담하세요.
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+  btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+}
+
+function fmt(n){
+  n=Math.round(n);
+  if(n>=10000){const e=Math.floor(n/10000),m=n%10000;return m===0?`${e}억원`:`${e}억 ${m.toLocaleString()}만원`;}
+  return `${n.toLocaleString()}만원`;
+}
+
+// 증여세 세율 (만원 단위)
+function giftTax(base){
+  if(base<=0)return 0;
+  let t;
+  if(base<=10000)t=base*0.10;
+  else if(base<=50000)t=base*0.20-1000;
+  else if(base<=100000)t=base*0.30-6000;
+  else if(base<=300000)t=base*0.40-16000;
+  else t=base*0.50-46000;
+  return Math.max(0,t);
+}
+
+function calcTax(){
+  const amt=parseFloat(document.getElementById('c_amt').value)||0;
+  const deduct=parseFloat(document.getElementById('c_recv').value)||5000;
+  const special=parseFloat(document.getElementById('c_special').value)||0;
+  const prev=parseFloat(document.getElementById('c_prev').value)||0;
+  if(!amt){alert('증여 금액을 입력해 주세요.');return;}
+
+  const totalDeduct=deduct+special;
+  const cumulative=amt+prev; // 누적 금액
+  const taxableNow=Math.max(0,cumulative-totalDeduct);
+  const taxablePrev=Math.max(0,prev-totalDeduct);
+  const taxNow=giftTax(taxableNow);
+  const taxPrev=giftTax(taxablePrev);
+  const finalTax=Math.max(0,taxNow-taxPrev);
+
+  const needReport=amt>0; // 항상 신고 권장
+  const isZero=finalTax===0;
+
+  const rb=document.getElementById('resBanner');
+  rb.className='res-banner '+(isZero?'zero':'tax');
+  document.getElementById('resLabel').textContent=isZero?'✅ 납부할 증여세':'💰 납부할 증여세';
+  document.getElementById('resMain').textContent=isZero?'세금 0원':fmt(Math.round(finalTax))+'';
+  document.getElementById('resSub').textContent=isZero
+    ?'공제 범위 내입니다. 하지만 홈택스 신고는 반드시 하세요!'
+    :'정확한 세금은 신고공제(3%) 등 적용으로 달라질 수 있습니다.';
+
+  let rows=`<tr><th>항목</th><th>금액</th></tr>
+  <tr><td>이번 증여액</td><td><strong>${fmt(amt)}</strong></td></tr>
+  <tr><td>10년 내 기증여 합계</td><td>${fmt(prev)}</td></tr>
+  <tr><td>10년 누적 합계</td><td>${fmt(cumulative)}</td></tr>
+  <tr><td>기본 공제</td><td class="go">${fmt(deduct)}</td></tr>`;
+  if(special>0)rows+=`<tr><td>혼인·출산 특별공제</td><td class="go">+${fmt(special)}</td></tr>`;
+  rows+=`<tr><td>총 공제 합계</td><td class="go">${fmt(totalDeduct)}</td></tr>
+  <tr><td>과세표준</td><td>${fmt(Math.max(0,taxableNow))}</td></tr>
+  <tr><td>산출세액</td><td class="${isZero?'go':'bad-t'}">${isZero?'0원':fmt(Math.round(finalTax))}</td></tr>
+  <tr><td>신고 필요 여부</td><td class="go">반드시 신고 (세금 0원도 필수!)</td></tr>`;
+  document.getElementById('resTbl').innerHTML=rows;
+
+  document.getElementById('calcRes').classList.add('show');
+  document.getElementById('calcRes').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
